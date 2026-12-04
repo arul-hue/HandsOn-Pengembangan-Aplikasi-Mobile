@@ -33,7 +33,11 @@ data class RemoteUser(
 //                 json(Json { ignoreUnknownKeys = true })
 //             }
 //         }
-val client: HttpClient = TODO("Buat HttpClient dengan plugin ContentNegotiation + json()")
+val client: HttpClient = HttpClient {
+    install(ContentNegotiation) {
+        json(Json { ignoreUnknownKeys = true })
+    }
+}
 
 // TODO 2: Lakukan GET request ke "https://jsonplaceholder.typicode.com/users"
 //         dan decode response body-nya menjadi List<RemoteUser>.
