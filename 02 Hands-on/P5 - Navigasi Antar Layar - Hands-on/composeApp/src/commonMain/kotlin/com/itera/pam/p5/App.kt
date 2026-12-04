@@ -44,17 +44,20 @@ fun App() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
             ) {
                 if (screen != Screen.Menu) {
                     Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
                 }
                 when (screen) {
                     Screen.Menu -> {
-                        Text("Hands-on Pertemuan 5")
-                        Text("Navigasi Antar Layar, Passing Data")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
+                        Column(
+                            modifier = Modifier.verticalScroll(rememberScrollState())
+                        ) {
+                            Text("Hands-on Pertemuan 5")
+                            Text("Navigasi Antar Layar, Passing Data")
+                            Screen.entries.filter { it != Screen.Menu }.forEach { s ->
+                                Button(onClick = { screen = s }) { Text(s.label) }
+                            }
                         }
                     }
 
