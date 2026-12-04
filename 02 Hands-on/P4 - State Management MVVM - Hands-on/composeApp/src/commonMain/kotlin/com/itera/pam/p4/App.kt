@@ -42,20 +42,22 @@ fun App() {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
             ) {
                 if (screen != Screen.Menu) {
                     Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
                 }
                 when (screen) {
                     Screen.Menu -> {
-                        Text("Hands-on Pertemuan 4")
-                        Text("State Management (MVVM)")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
+                        Column(
+                            modifier = Modifier.verticalScroll(rememberScrollState())
+                        ) {
+                            Text("Hands-on Pertemuan 4")
+                            Text("State Management (MVVM)")
+                            Screen.entries.filter { it != Screen.Menu }.forEach { s ->
+                                Button(onClick = { screen = s }) { Text(s.label) }
+                            }
                         }
                     }
-
                     Screen.Latihan1 -> Handson1Screen()
                     Screen.Solusi1 -> Handson1ScreenSolusi()
                     Screen.Latihan2 -> Handson2Screen()
