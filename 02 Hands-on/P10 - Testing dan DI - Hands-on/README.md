@@ -1,4 +1,4 @@
-# Hands-on Pertemuan 11 — Testing dan Dependency Injection
+# Hands-on Pertemuan 10 — Testing dan Dependency Injection
 
 Proyek Kotlin Multiplatform (KMP) + Compose Multiplatform untuk 3 latihan praktikum Pertemuan 11 (IF25-22017 — Pengembangan Aplikasi Mobile, ITERA), struktur sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/`.
 
